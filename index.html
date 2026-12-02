@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | RiskShield Engine</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20rx='10'%20fill='%23141416'%20stroke='%23c4aa83'%20stroke-width='4'/%3E%3Ctext%20x='50%25'%20y='54%25'%20dominant-baseline='middle'%20text-anchor='middle'%20fill='%23c4aa83'%20font-family='Georgia,serif'%20font-size='30'%3ERS%3C/text%3E%3C/svg%3E">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="navbar">
+        <div class="brand-group">
+            <div class="brand-logo">RS</div>
+            <div>
+                <p class="brand-name">RiskShield</p>
+                <p class="brand-subtitle">ENGINE</p>
+            </div>
+        </div>
+
+    </header>
+
+    <main class="login-main">
+        <section class="login-card">
+            <p class="small-heading">Login</p>
+            <h1>Welcome back.</h1>
+            <p class="subtitle">Let's get you back in.</p>
+
+            <form class="login-form">
+                <div class="form-group">
+                    <label for="user-id">User ID</label>
+                    <input type="text" id="user-id"
+                           placeholder="Enter your User ID"
+                           autocomplete="username" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <div class="password-wrapper">
+                        <input type="password" id="password"
+                               placeholder="Enter your password"
+                               autocomplete="current-password" required>
+                        <button type="button" id="toggle-password"
+                                class="toggle-password-btn"
+                                aria-label="Show password">
+                            <svg id="eye-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                                <circle cx="12" cy="12" r="3"></circle>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+
+                <button type="submit" class="primary-button">
+                    Sign in
+                </button>
+            </form>
+        </section>
+    </main>
+    <script type="module" src="./js/app.js"></script>
+</body>
+</html>
