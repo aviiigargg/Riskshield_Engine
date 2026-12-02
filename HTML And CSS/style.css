@@ -632,3 +632,23 @@ textarea {
         align-items: stretch;
     }
 }
+
+#application-history h3 {
+    margin-bottom: 10px;
+    font-size: 18px;
+}
+
+#application-history p {
+    margin-bottom: 8px;
+    color: #A5A5A5;
+}
+
+#application-history hr {
+    border: none;
+    border-top: 1px solid #343438;
+    margin: 20px 0;
+}
+
+#application-history hr:last-child {
+    display: none;
+}

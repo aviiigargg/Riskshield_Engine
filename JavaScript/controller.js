@@ -134,6 +134,18 @@ function runEvaluation(formInput) {
   };
 }
 
+function fetchMyApplications() {
+    if (!currentUser || currentUser.role !== "client") {
+        return null;
+    }
+
+    const history = getHistory();
+
+    return history.records.filter(
+        app => app.submittedBy === currentUser.accountId
+    );
+}
+
 function fetchEvaluationHistory() {
   if (!currentUser || !getPermissionsForRole(currentUser.role).canViewHistory) {
     return {
@@ -197,5 +209,6 @@ export {
   fetchEvaluationHistory,
   submitOfficerOverride,
   resetOfficerDecision,
-  wipeEvaluationHistory
+  wipeEvaluationHistory,
+  fetchMyApplications,
 };
