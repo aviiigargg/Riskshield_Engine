@@ -9,7 +9,8 @@ import {
   runEvaluation,
   fetchEvaluationHistory,
   submitOfficerOverride,
-  resetOfficerDecision
+  resetOfficerDecision,
+  fetchMyApplications,
 } from "./controller.js";
 
 let activePopupCloseCallback = null;
@@ -65,14 +66,17 @@ function showPopup(title, message, isError = false, onClose = null) {
 }
 
 function redirectByRole(role) {
-  if (role === "risk_analyst") {
-    window.location.href = "risk_analyst.html";
-  } else if (role === "loan_officer") {
-    window.location.href = "loan_officer.html";
-  } else {
-    window.location.href = "user_page.html";
-  }
+    if (role === "risk_analyst") {
+        window.location.href = "risk_analyst.html";
+    } else if (role === "loan_officer") {
+        window.location.href = "loan_officer.html";
+    } else if (role === "client") {
+        window.location.href = "user_page.html";
+    } else {
+        showPopup("Error", "Invalid account role.", true);
+    }
 }
+
 
 function setupNavbarAndRoles(user, permissions) {
   const menuSummary = document.querySelector(".page-menu summary");
@@ -94,6 +98,7 @@ function setupNavbarAndRoles(user, permissions) {
       });
     }
 
+    
     if (user.role === "client") {
       const analystLink = menuLinks.querySelector('a[href="risk_analyst.html"]');
       const officerLink = menuLinks.querySelector('a[href="loan_officer.html"]');
@@ -154,6 +159,58 @@ function initLoginPage() {
       () => redirectByRole(res.user.role)
     );
   });
+}
+
+
+function renderMyApplications() {
+    const section = document.getElementById("my-applications");
+    const history = document.getElementById("application-history");
+
+    if (!section || !history) return;
+
+    const applications = fetchMyApplications();
+
+    if (applications === null) {
+        section.style.display = "none";
+        return;
+    }
+
+    section.style.display = "block";
+    history.innerHTML = "";
+
+    if (applications.length === 0) {
+        history.textContent = "No applications submitted yet.";
+        return;
+    }
+
+    for (const app of applications) {
+        const heading = document.createElement("h3");
+        heading.textContent = app.applicationId;
+
+        const status = document.createElement("p");
+
+        if (app.officerOverride) {
+            status.textContent = "Decision: " + app.officerOverride.action;
+        } else {
+            status.textContent = "Officer decision: Not recorded";
+        }
+
+        history.appendChild(heading);
+        history.appendChild(status);
+
+        if (app.officerOverride &&
+            app.officerOverride.action === "Rejected") {
+
+            const reason = document.createElement("p");
+
+            reason.textContent = "Rejection reason: " +
+                (app.officerOverride.rejectionReason || "Not recorded");
+
+            history.appendChild(reason);
+        }
+
+        history.appendChild(document.createElement("hr"));
+    }
 }
 
 function initUserPage() {
@@ -262,6 +319,7 @@ function initUserPage() {
       "</div>";
 
     resultCard.style.display = "block";
+    renderMyApplications();
 
     showPopup(
       "Application Submitted",
@@ -580,9 +638,11 @@ if (isLoginPage) {
       return;
     }
 
-    setupNavbarAndRoles(user, permissions);
-    initUserPage();
-    initAnalystPage(permissions);
-    initOfficerPage(permissions);
+  setupNavbarAndRoles(user, permissions);
+  initUserPage();
+  renderMyApplications();
+  initAnalystPage(permissions);
+  initOfficerPage(permissions);
   });
 }
+console.log("JavaScript loaded successfully");

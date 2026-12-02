@@ -19,14 +19,14 @@
         <details class="page-menu">
             <summary>User Page</summary>
             <nav class="menu-links">
-                <a href="login.html">Login</a>
+                <a href="index.html">Logout</a>
                 <a href="user_page.html" class="current">User Page</a>
                 <a href="risk_analyst.html">Risk Analyst</a>
                 <a href="loan_officer.html">Loan Officer</a>
             </nav>
         </details>
     </header>
-
+    </header>
     <main class="page-container user-page">
         <div class="page-heading">
             <p class="eyebrow">THE FIRST STEP</p>
@@ -195,7 +195,22 @@
                 </div>
             </div>
         </form>
+ <section class="card" id="my-applications"
+                 style="display: none; margin-top: 24px;">
+
+            <details>
+                <summary class="card-header" style="cursor: pointer;">
+                    My applications
+                </summary>
+
+                <div class="card-body" id="application-history">
+                </div>
+            </details>
+
+        </section>
+
     </main>
-    <script type="module" src="./js/app.js"></script>
+
+    <script type="module" src="../JavaScript/app.js"></script>
 </body>
 </html>

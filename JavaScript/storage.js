@@ -68,7 +68,14 @@ function overrideFlaggedApplication(applicationId, action, officerId, notes, rej
       errorMessage: "Please select a valid officer decision."
     };
   }
-
+  if (action === "Rejected") {
+    if (!rejectionReason || rejectionReason.trim() === "") {
+        return {
+            success: false,
+            errorMessage: "Please provide a rejection reason."
+        };
+    }
+}
   const current = getHistory();
   let found = false;
 
